@@ -35,3 +35,29 @@ constraintLayout {
 }
 ```
 ![With margin](https://user-images.githubusercontent.com/53058/34404291-2601cd2c-ebf0-11e7-8cad-9ac91cab1adf.png)
+
+## Packed chain and align with bottom
+```kotlin
+constraintLayout {
+    backgroundColor = Color.CYAN
+
+    val button1 = button {
+        id = View.generateViewId()
+        text = "1"
+    }
+    val button2 = button {
+        id = View.generateViewId()
+        text = "2"
+    }
+    val button3 = button {
+        id = View.generateViewId()
+        text = "3"
+    }
+    constraints({
+        parent - chainPacked(button1, button2, button3).alignTail() - parent
+    }, {
+        parent - button1 - parent
+    })
+}
+```
+![example3](https://user-images.githubusercontent.com/53058/34405403-8b41fa44-ebf6-11e7-92a5-19264952b6de.png)
