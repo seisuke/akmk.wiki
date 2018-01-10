@@ -28,9 +28,9 @@ constraintLayout {
     }.lparams(width = matchConstraint)
 
     constraints({
-        parent - button1[dip(50) to dip(50)] - parent
+        parent - dip(50) % button1 % dip(50) - parent
     }, {
-        parent - button1[dip(100)]
+        parent - dip(100) % button1
     })
 }
 ```
